@@ -468,10 +468,11 @@
     line-height: 1.1;
   }
   
-  /* Biography paragraphs */
-  #bio + p, #bio + p + p, #bio + p + p + p {
-    line-height: 1.3;
+  #bio + p, #research-interests + p, .research-topics li {
+    line-height: 1.65;
   }
+  .research-topics { margin-top: 0; }
+  .research-topics li { margin: 0.45em 0; }
   
   /* Ultra-aggressive whitespace removal for publications */
   #publications ol li, #preprints ol li {
@@ -711,8 +712,19 @@
 
 .awards-list li{margin-bottom:0.75em;line-height:1.5}.award-chinese{display:inline-block;color:#666;font-size:0.95em}.publication-resources{margin:3px 0 7px}.resource-unavailable:disabled{background:#eee;color:#777;cursor:not-allowed}.publication-resources a.button{font-weight:normal!important}
 
-/* Comfortable spacing within wrapped bilingual news items. */
-ul.news-list li { line-height: 1.65; margin-bottom: 0.55em; }
+/* Both languages share the column next to the date. */
+.news-pair {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.3em 0.3em;
+  line-height: 1.55;
+  text-align: left;
+}
+.news-pair .award-chinese { display: inline; }
+@media (max-width: 540px) {
+  .news-pair { grid-template-columns: minmax(0, 1fr); }
+  .news-date { font-size: 0.92em; }
+}
 
 .project-card { padding: 12px; font-size: 0.92rem; }
 .project-cover img { height: 112px; }
@@ -786,22 +798,39 @@ ul.news-list li { line-height: 1.65; margin-bottom: 0.55em; }
 I received my Ph.D. degree (advised by <a href="https://cs.nju.edu.cn/gaoyang">Yang Gao</a>) in <a href="http://cs.nju.edu.cn/" target="_blank">School of Computer Science</a> in December 2019 from Nanjing University. I visited the <a href="http://www.cs.rochester.edu/u/jluo/#VISTA">VIStA</a> group from December 2017 to June 2019 at the <a href="https://www.rochester.edu">University of Rochester</a>, under the supervision of Prof. <a href="http://www.cs.rochester.edu/u/jluo/">Jiebo Luo</a>.</p>
 
 
-<h2 id="bio">Research Interests</h2>
+<h2 id="research-interests">Research Interests</h2>
 
-<p style="text-align: left">My research interests encompass, <br>
+<p style="text-align: left">My research interests encompass,</p>
+<ul class="research-topics">
 <li style="text-align: left"><b>Brain-inspired Artificial Intelligence:</b> I am particularly focused on few-shot concept learning, continual learning, and brain-inspired cognitive computation models, aiming to advance human-level cognitive intelligence. </li>
 <li style="text-align: left"><b>Efficient Generative AI System:</b> My attention is directed towards hardware-software codesign, model compression, LLM quantization, machine learning compilation, and their practical applications in generative AI models for robotics. </li>
-<li style="text-align: left"><b>Multimodal Foundation Models:</b> In addition, I also have a broad interest in multimodal foundation models, model merging, multi-modal reasoning, as well as the deployment and acceleration of large-scale models on edge devices.</li><p>
+<li style="text-align: left"><b>Multimodal Foundation Models:</b> In addition, I also have a broad interest in multimodal foundation models, model merging, multi-modal reasoning, as well as the deployment and acceleration of large-scale models on edge devices.</li>
+</ul>
 
 
 
 <h2>News</h2>
 <ul>
 
-<li>[08/2026]: <a>课题组招收博士研究生、硕士研究生和实习生, 欢迎与我们联系（2027 硕博名额已满）!</a>
+<li>[08/2026]: 课题组招收博士研究生、硕士研究生和实习生，欢迎与我们联系（2027 硕博名额已满）!</a>
 </li>
 
-<li>[12/2026]: Two paper on “Continual Learning” and “Ultra-high-resolution benchmark” are accepted to <a href="https://aaai.org/conference/aaai/aaai-27/">AAAI 2027.</a>
+<li>[12/2026]: Three papers on “LLM Interpretability”, “SNN”, and “Model Editing” have been accepted to <a href="https://iclr.cc/">ICLR 2027</a>.
+</li>
+
+<li>[12/2026]: Two papers on “Continual Learning” and “Ultra-high-resolution benchmark” have been accepted to <a href="https://aaai.org/conference/aaai/aaai-27/">AAAI 2027.</a>
+</li>
+
+<li>[12/2026]: 荣幸入选2026年度苏州“美道学者”.
+</li>
+
+<li>[12/2026]: 祝贺课题组博士生龚靖尧获2026年度 ModelScope“开源布道者”奖.
+</li>
+
+<li>[12/2026]: 祝贺课题组博士生杨嘉诚获评2026年度南京大学优秀研究生干部、研究生公益服务优秀奖.
+</li>
+
+<li>[12/2026]: 祝贺课题组博士生刘尚格入选2026年度南京大学优秀研究生.
 </li>
 
 <li>[11/2026]: To serve as Area Chair for <a href="https://icml.cc/">ICML 2027.</a>
@@ -810,7 +839,13 @@ I received my Ph.D. degree (advised by <a href="https://cs.nju.edu.cn/gaoyang">Y
 <li>[09/2026]: To serve as Area Chair for <a href="https://iclr.cc/">ICLR 2027.</a>
 </li>
 
+<li>[09/2026]: 荣幸获得2026年度南京大学育教融合奖.
+</li>
+
 <li>[09/2026]: 祝贺朱洵同学获2026年国家自然科学基金青年学生基础研究项目（本科生）资助.
+</li>
+
+<li>[09/2026]: To serve as Area Chair for <a href="https://iclr.cc/">ICLR 2027.</a>
 </li>
 
 <li>[07/2026]: To serve as Senior Program Committee (SPC) for <a href="https://aaai.org/conference/aaai/aaai-27/">AAAI 2027.</a>
@@ -1064,6 +1099,22 @@ I received my Ph.D. degree (advised by <a href="https://cs.nju.edu.cn/gaoyang">Y
 ( <sup style="font-size: 15px;">#</sup> indicates equal contribution, <sup style="font-size: 15px;">*</sup> indicates corresponding authorship)
 <ol  forward=""> 
 
+
+  <li>
+      <a href="publications.html#iclr2027-wrong-turn">A Wrong Turn in Addition: Generation, Routing, and Correction of Arithmetic Errors in LLMs</a> <br>
+      <span style="display: block; height: 5px;"></span>
+      Liuyuan Wen, Haotian Zhang, Wenya Wang, <strong>Wenbin Li</strong><sup style="font-size: 15px;">*</sup>, Yang Gao.<br>
+      <span style="color: #E74C3C">International Conference on Learning Representations (<strong>ICLR</strong>), 2027. (AC Rate = 24%)</span> <br>
+      <div class="publication-resources"><button class="button button4 resource-unavailable" type="button" disabled title="No verified public PDF link available">PDF</button> <button class="button button4 resource-unavailable" type="button" disabled title="No verified public Code link available">Code</button> <button class="button button4 resource-unavailable" type="button" disabled title="No verified public arXiv link available">arXiv</button></div>
+  </li>
+
+  <li>
+      <a href="publications.html#iclr2027-kfc-snn">KFC-SNN: A Kalman-Filtered Complex-Valued Spiking Neural Network for Robust Temporal Learning</a> <br>
+      <span style="display: block; height: 5px;"></span>
+      Xizheng Wang, Liuyuan Wen, Jiacheng Yang, <strong>Wenbin Li</strong><sup style="font-size: 15px;">*</sup>.<br>
+      <span style="color: #E74C3C">International Conference on Learning Representations (<strong>ICLR</strong>), 2027. (AC Rate = 24%)</span> <br>
+      <div class="publication-resources"><button class="button button4 resource-unavailable" type="button" disabled title="No verified public PDF link available">PDF</button> <button class="button button4 resource-unavailable" type="button" disabled title="No verified public Code link available">Code</button> <button class="button button4 resource-unavailable" type="button" disabled title="No verified public arXiv link available">arXiv</button></div>
+  </li>
 
   <li>
       <a href='https://arxiv.org/pdf/2608.27518'>When Muon Meets Task Interference: A Spectral Perspective on Continual Learning and Model Merging</a > <br>
@@ -1487,6 +1538,7 @@ I received my Ph.D. degree (advised by <a href="https://cs.nju.edu.cn/gaoyang">Y
 
 <h2 id="awards">Awards</h2>
 <ul class="awards-list">
+<li><span lang="en">2026 Suzhou Meidao Scholar</span><br><span class="award-chinese" lang="zh-CN">2026 苏州美道学者</span></li>
 <li><span lang="en">2026 Education–Teaching Integration Award, Nanjing University</span><br><span class="award-chinese" lang="zh-CN">2026 南京大学育教融合奖</span></li>
 <li><span lang="en">2026 Most Popular Course Award, School of Intelligence Science and Technology, Nanjing University</span><br><span class="award-chinese" lang="zh-CN">2026 南京大学智能科学与技术学院最喜爱的课程</span></li>
 <li><span lang="en">2025 Outstanding Graduate Student Moral Education Mentor, Nanjing University</span><br><span class="award-chinese" lang="zh-CN">2025 南京大学优秀研究生德育导师</span></li>
@@ -1554,7 +1606,7 @@ I received my Ph.D. degree (advised by <a href="https://cs.nju.edu.cn/gaoyang">Y
 
 <div class="footer">
   <div class="footer-content">
-    <p>&copy; 2026 Wenbin Li | <em>Last update: Aug. 2026</em></p>
+    <p>&copy; 2026 Wenbin Li | <em>Last update: Dec. 2026</em></p>
   </div>
 </div>
 
